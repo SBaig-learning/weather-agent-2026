@@ -26,7 +26,27 @@ try:
 except FileNotFoundError:
     print("No memory file yet - first run. Starting fresh.")
     state = {"history": []}
+history = state["history"]
+temp = reading["temp_c"]
+alerts = []
 
+if history:  # first run: nothing to compare with, so stay quiet
+    previous = history[-1]["temp_c"]
+    record_low = min(r["temp_c"] for r in history)
+    record_high = max(r["temp_c"] for r in history)
+
+    if temp < record_low:
+        alerts.append(f"New record low: {temp} °C (old record {record_low} °C)")
+    if temp > record_high:
+        alerts.append(f"New record high: {temp} °C (old record {record_high} °C)")
+    if previous > 0 and temp <= 0:
+        alerts.append(f"Freeze alert: dropped to {temp} °C")
+    if previous < 32 and temp >= 32:
+        alerts.append(f"Heat alert: reached {temp} °C")
+
+for message in alerts:
+    send_discord(message)
+    
 # 3. ADD: only if it's a new reading (the guard protects the first run)
 if state["history"] and state["history"][-1]["time"] == reading["time"]:
     print("No new data since the last reading - nothing to do.")
@@ -39,4 +59,4 @@ with open(STATE_FILE, "w") as f:
 
 print("Readings in memory:", len(state["history"]))
 
-send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
+#send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
