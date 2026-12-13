@@ -1,5 +1,13 @@
 import json
 import requests
+import os
+
+def send_discord(message):
+    url = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not url:
+        print("No webhook set. Would have sent:", message)
+        return
+    requests.post(url, json={"content": message})
 
 URL = "https://api.open-meteo.com/v1/forecast?latitude=37.7456&longitude=-119.5936&current=temperature_2m&timezone=America/Los_Angeles"
 STATE_FILE = "agent_state.json"
@@ -30,3 +38,5 @@ with open(STATE_FILE, "w") as f:
     json.dump(state, f, indent=2)
 
 print("Readings in memory:", len(state["history"]))
+
+send_discord(f"Test: agent ran, temperature {current_temp} °C")
