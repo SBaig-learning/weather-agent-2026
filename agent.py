@@ -39,4 +39,4 @@ with open(STATE_FILE, "w") as f:
 
 print("Readings in memory:", len(state["history"]))
 
-send_discord(f"Test: agent ran, temperature {temp_c} °C")
+send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
