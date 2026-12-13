@@ -25,6 +25,8 @@ jobs:
 
       - name: Run the agent
         run: python agent.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
       - name: Save the agent's memory back to the repo
         run: |
