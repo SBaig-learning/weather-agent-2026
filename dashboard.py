@@ -43,7 +43,7 @@ def to_f(c):
 hottest = last_24h.loc[last_24h["temp_c"].idxmax()]
 coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
 
-col1, col2, col3 = st.columns(1, 1, 2]
+col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
     st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F", border = True)
 
