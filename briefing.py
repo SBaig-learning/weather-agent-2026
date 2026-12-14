@@ -6,7 +6,7 @@ import requests
 LAT, LON = 38.94, -119.98   # your campsite
 PLACE = "Lake Tahoe"
 PLANS = "Day hike tomorrow, starting around 8 a.m., back by early afternoon."
-MODEL = "gemini-2.5-flash"  # check AI Studio for the current model name
+MODEL = "gemini-4-hydrogen"  # check AI Studio for the current model name
 
 # 1. Tomorrow's forecast from Open-Meteo (free, no key)
 url = ("https://api.open-meteo.com/v1/forecast"
