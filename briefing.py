@@ -28,11 +28,21 @@ hikes near {PLACE} that suit the weather and plans, the best time to start,
 and what to wear. Tell the camper to check trail conditions locally.
 Don't invent closures or ratings you're unsure of."""
 
-# 3. Ask Gemini (one call)
-key = os.environ.get("GEMINI_API_KEY")
+# 3. Ask OpenAI (one call)
+key = os.environ.get("OPENAI_API_KEY")
 if not key:
-    print("No GEMINI_API_KEY set.")
+    print("No OPENAI_API_KEY set.")
     raise SystemExit(1)
+
+resp = requests.post(
+    "https://api.openai.com/v1/chat/completions",
+    headers={"Authorization": f"Bearer {key}"},
+    json={"model": "gpt-6-luna",
+          "messages": [{"role": "user", "content": prompt}]},
+    timeout=60,
+)
+resp.raise_for_status()
+text = resp.json()["choices"][0]["message"]["content"]
 
 resp = requests.post(
     f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
