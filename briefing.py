@@ -2,6 +2,7 @@ import json
 import os
 from datetime import datetime
 import requests
+import time
 
 LAT, LON = 38.94, -119.98   # your campsite
 PLACE = "Lake Tahoe"
@@ -15,7 +16,6 @@ url = ("https://api.open-meteo.com/v1/forecast"
        "precipitation_probability_max,wind_speed_10m_max"
        "&timezone=auto&forecast_days=2")
 r = requests.get(url)
-r.raise_for_status()
 daily = r.json()["daily"]
 tomorrow = {name: values[1] for name, values in daily.items()}
 
@@ -40,7 +40,20 @@ resp = requests.post(
     json={"contents": [{"parts": [{"text": prompt}]}]},
     timeout=60,
 )
-resp.raise_for_status()
+
+
+for attempt in range(3):            # try up to 3 times
+    resp = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        headers={"x-goog-api-key": key},
+        json={"contents": [{"parts": [{"text": prompt}]}]},
+        timeout=60,
+    )
+    if resp.status_code not in (429, 503):   # busy or rate-limited? then wait and retry
+        break
+    print(f"Gemini busy ({resp.status_code}), waiting before retry {attempt + 1}...")
+    time.sleep(30 * (attempt + 1))  # wait 30 s, then 60 s
+resp.raise_for_status()             # still failing after 3 tries? stop with a clear error
 text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 # 4. Save it for the dashboard page to read
