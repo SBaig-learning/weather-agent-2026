@@ -11,8 +11,6 @@ if window == "Last week":
 else:
     span = pd.Timedelta(hours =1)
 
-window = st.radio("Show", ["Last 24 hours", "Last week"])
-
 # Read the agent's memory (read only, never write)
 try:
     with open("agent_state.json") as f:
