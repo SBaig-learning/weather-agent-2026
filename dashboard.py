@@ -58,11 +58,11 @@ def packing_advice(low_c, high_c):
 col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
     with st.container(border=True, height=120):
-        st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F")
+        st.metric(f":red[High at {hottest['time']:%I %p}]", f"{to_f(hottest['temp_c'])} °F")
 
 with col2:
     with st.container(border=True, height=120):
-        st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F")    
+        st.metric(f":blue[Low at {coldest['time']:%I %p}]", f"{to_f(coldest['temp_c'])} °F")    
 
 with col3:
     with st.container(border=True, height = 120):
