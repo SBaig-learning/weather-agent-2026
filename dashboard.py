@@ -6,7 +6,8 @@ import plotly.express as px
 st.set_page_config(layout="wide")
 st.title("Campsite weather")
 
-window = st.radio("Show", ["Last 24 hours", "Last week"])
+window = st.segmented_control("Show", ["Last 24 hours", "Last week"], default="Last 24 hours")
+
 if window == "Last week":
     span = pd.Timedelta(hours = 7) #days=7
 else:
