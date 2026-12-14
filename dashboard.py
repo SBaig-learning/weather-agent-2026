@@ -43,6 +43,17 @@ def to_f(c):
 hottest = last_24h.loc[last_24h["temp_c"].idxmax()]
 coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
 
+# Packing advice (rules in °C, matching the stored data)
+def packing_advice(low_c, high_c):
+    advice = []
+    if low_c < 18:
+        advice.append("Pack warm layers: jacket, sweater, socks.")
+    if high_c > 27:
+        advice.append("Pack light: t-shirt, shorts, sun hat.")
+    if not advice:
+        advice.append("Mild day: a light layer is enough.")
+    return advice
+
 col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
     st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F", border = True)
@@ -62,16 +73,7 @@ fig = px.line(last_24h, x="time", y="temp_f",
                 labels={"time": "Time", "temp_f": "Temperature (°F)"})
 st.plotly_chart(fig)
 
-# Packing advice (rules in °C, matching the stored data)
-def packing_advice(low_c, high_c):
-    advice = []
-    if low_c < 18:
-        advice.append("Pack warm layers: jacket, sweater, socks.")
-    if high_c > 27:
-        advice.append("Pack light: t-shirt, shorts, sun hat.")
-    if not advice:
-        advice.append("Mild day: a light layer is enough.")
-    return advice
+
 
 
 
