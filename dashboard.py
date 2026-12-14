@@ -4,6 +4,10 @@ import streamlit as st
 import plotly.express as px
 
 st.title("Campsite weather")
+if window == "Last week":
+    span = pd.Timedelta(hours = 7) #days=7
+else:
+    span = pd.Timedelta(hours =1)
 
 window = st.radio("Show", ["Last 24 hours", "Last week"])
 
@@ -28,7 +32,7 @@ df["time"] = pd.to_datetime(df["time"])
 
 # Keep the last 24 hours
 latest_time = df["time"].max()
-cutoff = latest_time - pd.Timedelta(hours=24)
+cutoff = latest_time - span
 last_24h = df[df["time"] >= cutoff].copy()
 
 def to_f(c):
