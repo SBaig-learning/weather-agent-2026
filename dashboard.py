@@ -4,6 +4,8 @@ import streamlit as st
 import plotly.express as px
 
 st.title("Campsite weather")
+
+window = st.radio("Show", ["Last 24 hours", "Last week"])
 if window == "Last week":
     span = pd.Timedelta(hours = 7) #days=7
 else:
