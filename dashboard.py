@@ -66,12 +66,13 @@ with col3:
         st.subheader("What to pack")
         for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
             st.write("- " + tip)
-
-# Chart of the day
-last_24h["temp_f"] = to_f(last_24h["temp_c"])
-fig = px.line(last_24h, x="time", y="temp_f",
-                labels={"time": "Time", "temp_f": "Temperature (°F)"})
-st.plotly_chart(fig)
+            
+with st.container(border=True):
+    # Chart of the day
+    last_24h["temp_f"] = to_f(last_24h["temp_c"])
+    fig = px.line(last_24h, x="time", y="temp_f",
+                    labels={"time": "Time", "temp_f": "Temperature (°F)"})
+    st.plotly_chart(fig)
 
 
 
