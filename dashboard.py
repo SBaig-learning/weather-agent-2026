@@ -75,6 +75,7 @@ with st.container(border=True):
     last_24h["temp_f"] = to_f(last_24h["temp_c"])
     fig = px.line(last_24h, x="time", y="temp_f",
                     labels={"time": "Time", "temp_f": "Temperature (°F)"})
+    fig.update_traces(mode = "lines+markers", line_color = "#2f6f4f", line_width = 3)
     st.plotly_chart(fig)
 
 
