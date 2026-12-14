@@ -56,9 +56,11 @@ def packing_advice(low_c, high_c):
 
 col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
+    with st.container(border=True, height=120):
     st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F", border = True)
 
 with col2:
+    with st.container(border=True, height=120):
     st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F", border = True)    
 
 with col3:
@@ -67,7 +69,7 @@ with col3:
         for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
             st.write(tip)
             
-with st.container(border=True, height = 120):
+with st.container(border=True):
     # Chart of the day
     last_24h["temp_f"] = to_f(last_24h["temp_c"])
     fig = px.line(last_24h, x="time", y="temp_f",
