@@ -49,11 +49,15 @@ with col1:
 with col2:
     st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F", border = True)    
 
-# Chart of the day
-last_24h["temp_f"] = to_f(last_24h["temp_c"])
-fig = px.line(last_24h, x="time", y="temp_f",
-              labels={"time": "Time", "temp_f": "Temperature (°F)"})
-st.plotly_chart(fig)
+#columns to display chart
+left, right = st.columns([2, 1])
+
+with left:
+    # Chart of the day
+    last_24h["temp_f"] = to_f(last_24h["temp_c"])
+    fig = px.line(last_24h, x="time", y="temp_f",
+                  labels={"time": "Time", "temp_f": "Temperature (°F)"})
+    st.plotly_chart(fig)
 
 # Packing advice (rules in °C, matching the stored data)
 def packing_advice(low_c, high_c):
@@ -66,7 +70,8 @@ def packing_advice(low_c, high_c):
         advice.append("Mild day: a light layer is enough.")
     return advice
 
-st.subheader("What to pack")
-for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
-    st.write("- " + tip)
+with right:
+    st.subheader("What to pack")
+    for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
+        st.write("- " + tip)
 
