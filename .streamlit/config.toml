@@ -1,7 +1,7 @@
 [theme]
 primaryColor = "#2f6f4f"
 backgroundColor = "#fafafa"
-secondaryBackgroundColor = "#e3ebe5"
+#secondaryBackgroundColor = "#e3ebe5"
 borderColor = "#2f6f4f"
 textColor = "#1f2a24"
 font = "sans serif"
