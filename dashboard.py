@@ -56,7 +56,6 @@ with col3:
         for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
             st.write("- " + tip)
 
-
 # Chart of the day
 last_24h["temp_f"] = to_f(last_24h["temp_c"])
 fig = px.line(last_24h, x="time", y="temp_f",
