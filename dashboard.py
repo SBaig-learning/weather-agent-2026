@@ -1,0 +1,61 @@
+import json
+import pandas as pd
+import streamlit as st
+import plotly.express as px
+
+st.title("Campsite weather")
+
+# Read the agent's memory (read only, never write)
+try:
+    with open("agent_state.json") as f:
+        state = json.load(f)
+except FileNotFoundError:
+    st.info("No readings yet.")
+    st.stop()
+except json.JSONDecodeError:
+    st.error("Weather history is unreadable right now.")
+    st.stop()
+
+if not state["history"]:
+    st.info("No readings yet.")
+    st.stop()
+
+# Readings into a table, with real times
+df = pd.DataFrame(state["history"])
+df["time"] = pd.to_datetime(df["time"])
+
+# Keep the last 24 hours
+latest_time = df["time"].max()
+cutoff = latest_time - pd.Timedelta(hours=24)
+last_24h = df[df["time"] >= cutoff].copy()
+
+def to_f(c):
+    return round(c * 9/5 + 32, 1)
+
+# High and low, with times
+hottest = last_24h.loc[last_24h["temp_c"].idxmax()]
+coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
+st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F")
+st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F")
+
+# Chart of the day
+last_24h["temp_f"] = to_f(last_24h["temp_c"])
+fig = px.line(last_24h, x="time", y="temp_f",
+              labels={"time": "Time", "temp_f": "Temperature (°F)"})
+st.plotly_chart(fig)
+
+# Packing advice (rules in °C, matching the stored data)
+def packing_advice(low_c, high_c):
+    advice = []
+    if low_c < 18:
+        advice.append("Pack warm layers: jacket, sweater, socks.")
+    if high_c > 27:
+        advice.append("Pack light: t-shirt, shorts, sun hat.")
+    if not advice:
+        advice.append("Mild day: a light layer is enough.")
+    return advice
+
+st.subheader("What to pack")
+for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
+    st.write("- " + tip)
+
