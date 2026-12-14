@@ -1,13 +1,13 @@
 import json
 import os
+import time
 from datetime import datetime
 import requests
-import time
 
 LAT, LON = 38.94, -119.98   # your campsite
 PLACE = "Lake Tahoe"
 PLANS = "Day hike tomorrow, starting around 8 a.m., back by early afternoon."
-MODEL = "gemini-3.8-flash"  # check AI Studio for the current model name
+MODEL = "PASTE-YOUR-MODEL-NAME-HERE"  # the exact API name from your OpenAI account
 
 # 1. Tomorrow's forecast from Open-Meteo (free, no key)
 url = ("https://api.open-meteo.com/v1/forecast"
@@ -16,6 +16,7 @@ url = ("https://api.open-meteo.com/v1/forecast"
        "precipitation_probability_max,wind_speed_10m_max"
        "&timezone=auto&forecast_days=2")
 r = requests.get(url)
+r.raise_for_status()
 daily = r.json()["daily"]
 tomorrow = {name: values[1] for name, values in daily.items()}
 
@@ -28,43 +29,26 @@ hikes near {PLACE} that suit the weather and plans, the best time to start,
 and what to wear. Tell the camper to check trail conditions locally.
 Don't invent closures or ratings you're unsure of."""
 
-# 3. Ask OpenAI (one call)
+# 3. Ask OpenAI (one call, with up to 3 tries if busy)
 key = os.environ.get("OPENAI_API_KEY")
 if not key:
     print("No OPENAI_API_KEY set.")
     raise SystemExit(1)
 
-resp = requests.post(
-    "https://api.openai.com/v1/chat/completions",
-    headers={"Authorization": f"Bearer {key}"},
-    json={"model": "gpt-6-luna",
-          "messages": [{"role": "user", "content": prompt}]},
-    timeout=60,
-)
-resp.raise_for_status()
-text = resp.json()["choices"][0]["message"]["content"]
-
-resp = requests.post(
-    f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-    headers={"x-goog-api-key": key},
-    json={"contents": [{"parts": [{"text": prompt}]}]},
-    timeout=60,
-)
-
-
-for attempt in range(3):            # try up to 3 times
+for attempt in range(3):
     resp = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-        headers={"x-goog-api-key": key},
-        json={"contents": [{"parts": [{"text": prompt}]}]},
+        "https://api.openai.com/v1/chat/completions",
+        headers={"Authorization": f"Bearer {key}"},
+        json={"model": MODEL,
+              "messages": [{"role": "user", "content": prompt}]},
         timeout=60,
     )
-    if resp.status_code not in (429, 503):   # busy or rate-limited? then wait and retry
+    if resp.status_code not in (429, 500, 503):
         break
-    print(f"Gemini busy ({resp.status_code}), waiting before retry {attempt + 1}...")
-    time.sleep(30 * (attempt + 1))  # wait 30 s, then 60 s
-resp.raise_for_status()             # still failing after 3 tries? stop with a clear error
-text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+    print(f"OpenAI busy ({resp.status_code}), retrying...")
+    time.sleep(30 * (attempt + 1))
+resp.raise_for_status()
+text = resp.json()["choices"][0]["message"]["content"]
 
 # 4. Save it for the dashboard page to read
 with open("briefing.json", "w") as f:
