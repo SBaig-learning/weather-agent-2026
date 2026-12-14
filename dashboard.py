@@ -62,12 +62,12 @@ with col2:
     st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F", border = True)    
 
 with col3:
-    with st.container(border=True):
+    with st.container(border=True, height = 120):
         st.caption("What to pack")
         for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
             st.write(tip)
             
-with st.container(border=True):
+with st.container(border=True, height = 120):
     # Chart of the day
     last_24h["temp_f"] = to_f(last_24h["temp_c"])
     fig = px.line(last_24h, x="time", y="temp_f",
