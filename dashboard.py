@@ -44,10 +44,10 @@ coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
 
 col1, col2 = st.columns(2)
 with col1:
-    st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F")
+    st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F", border = True)
 
 with col2:
-    st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F")    
+    st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F", border = True)    
 
 # Chart of the day
 last_24h["temp_f"] = to_f(last_24h["temp_c"])
