@@ -71,7 +71,8 @@ def packing_advice(low_c, high_c):
     return advice
 
 with right:
-    st.subheader("What to pack")
-    for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
-        st.write("- " + tip)
+    with st.container(border=True):
+        st.subheader("What to pack")
+        for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
+            st.write("- " + tip)
 
