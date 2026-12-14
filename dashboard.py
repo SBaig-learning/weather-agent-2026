@@ -41,8 +41,13 @@ def to_f(c):
 # High and low, with times
 hottest = last_24h.loc[last_24h["temp_c"].idxmax()]
 coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
-st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F")
-st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F")
+
+col1, col2 = st.columns(2)
+with col1:
+    st.metric(f"High at {hottest['time']:%I %p}", f"{to_f(hottest['temp_c'])} °F")
+
+with col2:
+    st.metric(f"Low at {coldest['time']:%I %p}", f"{to_f(coldest['temp_c'])} °F")    
 
 # Chart of the day
 last_24h["temp_f"] = to_f(last_24h["temp_c"])
