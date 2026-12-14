@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
+st.set_page_config(layout="wide")
 st.title("Campsite weather")
 
 window = st.radio("Show", ["Last 24 hours", "Last week"])
