@@ -27,6 +27,7 @@ jobs:
         run: python agent.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Save the agent's memory back to the repo
         run: |
