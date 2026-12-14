@@ -77,7 +77,10 @@ last_24h["temp_f"] = to_f(last_24h["temp_c"])
 fig = px.line(last_24h, x="time", y="temp_f",
                 labels={"time": "Time", "temp_f": "Temperature (°F)"})
 fig.update_traces(mode = "lines+markers", line_color = "#2f6f4f", line_width = 3)
-
+fig.add_scatter(x=[hottest["time"]], y=[to_f(hottest["temp_c"])], mode="markers",
+                marker=dict(color="#c0392b", size=14), name="High")
+fig.add_scatter(x=[coldest["time"]], y=[to_f(coldest["temp_c"])], mode="markers",
+                marker=dict(color="#2563eb", size=14), name="Low")
 with st.container(border=True):
     st.plotly_chart(fig)
 
