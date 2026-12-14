@@ -63,9 +63,9 @@ with col2:
 
 with col3:
     with st.container(border=True):
-        st.subheader("What to pack")
+        st.caption("What to pack")
         for tip in packing_advice(coldest["temp_c"], hottest["temp_c"]):
-            st.write("- " + tip)
+            st.write(tip)
             
 with st.container(border=True):
     # Chart of the day
