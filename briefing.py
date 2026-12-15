@@ -37,18 +37,25 @@ if not key:
 
 for attempt in range(3):
     resp = requests.post(
-        "https://api.openai.com/v1/chat/completions",
+        "https://api.openai.com/v1/responses",
         headers={"Authorization": f"Bearer {key}"},
-        json={"model": MODEL,
-              "messages": [{"role": "user", "content": prompt}]},
+        json={"model": MODEL, "input": prompt},
         timeout=60,
     )
     if resp.status_code not in (429, 500, 503):
         break
     print(f"OpenAI busy ({resp.status_code}), retrying...")
     time.sleep(30 * (attempt + 1))
+
+if not resp.ok:
+    print("OpenAI said:", resp.text)   # the full explanation, printed above the error
 resp.raise_for_status()
-text = resp.json()["choices"][0]["message"]["content"]
+
+# The reply holds a list of output items; the text sits inside the "message" item
+text = ""
+for item in resp.json()["output"]:
+    if item["type"] == "message":
+        text = item["content"][0]["text"]
 
 # 4. Save it for the dashboard page to read
 with open("briefing.json", "w") as f:
