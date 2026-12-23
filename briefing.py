@@ -2,6 +2,7 @@ import json
 import os
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import requests
 
 LAT, LON = 38.94, -119.98   # your campsite
@@ -15,9 +16,10 @@ url = ("https://api.open-meteo.com/v1/forecast"
        "&daily=temperature_2m_max,temperature_2m_min,"
        "precipitation_probability_max,wind_speed_10m_max"
        "&timezone=auto&forecast_days=2")
-r = requests.get(url)
+r = requests.get(url, timeout=30)
 r.raise_for_status()
 daily = r.json()["daily"]
+zone = ZoneInfo(r.json()["timezone"])   # the campsite's own time zone
 tomorrow = {name: values[1] for name, values in daily.items()}
 
 # 2. The prompt: numbers, plans, and what we want back
@@ -57,10 +59,13 @@ for item in resp.json()["output"]:
     if item["type"] == "message":
         text = item["content"][0]["text"]
 
+if not text:
+    raise SystemExit("The model sent no text, so the old briefing stays.")
+
 # 4. Save it for the dashboard page to read
 with open("briefing.json", "w") as f:
     json.dump({
-        "made_at": datetime.now().isoformat(timespec="minutes"),
+        "made_at": datetime.now(zone).replace(tzinfo=None).isoformat(timespec="minutes"),
         "date": tomorrow["time"],
         "forecast": tomorrow,
         "briefing": text,
