@@ -1,6 +1,7 @@
 import json
-import streamlit as st
+from datetime import datetime
 from zoneinfo import ZoneInfo
+import streamlit as st
 
 st.set_page_config(page_title="Camp briefing", page_icon="🥾", layout="wide")
 st.title("Tomorrow's camp briefing")
@@ -25,6 +26,11 @@ def to_mph(kmh):
     return round(kmh * 0.621, 1)
 
 st.caption(f"For {b['date']} · written {b['made_at']}")
+
+# Say so if the daily run has stopped working
+today = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+if b["date"] < today:
+    st.warning("This briefing is out of date. Check the Daily Briefing workflow in the Actions tab.")
 
 # The evidence: tomorrow's forecast numbers
 col1, col2, col3, col4 = st.columns(4)
