@@ -9,9 +9,9 @@ st.title("Campsite weather")
 window = st.segmented_control("Show", ["Last 24 hours", "Last week"], default="Last 24 hours")
 
 if window == "Last week":
-    span = pd.Timedelta(hours = 7) #days=7
+    span = pd.Timedelta(days=7)
 else:
-    span = pd.Timedelta(hours =1)
+    span = pd.Timedelta(hours=24)
 
 # Read the agent's memory (read only, never write)
 try:
@@ -32,7 +32,7 @@ if not state["history"]:
 df = pd.DataFrame(state["history"])
 df["time"] = pd.to_datetime(df["time"])
 
-# Keep the last 24 hours
+# Keep only the chosen window
 latest_time = df["time"].max()
 cutoff = latest_time - span
 last_24h = df[df["time"] >= cutoff].copy()
@@ -58,11 +58,11 @@ def packing_advice(low_c, high_c):
 col1, col2, col3 = st.columns([1, 1, 2])
 with col1:
     with st.container(border=True, height=120):
-        st.metric(f":red[High at {hottest['time']:%I %p}]", f"{to_f(hottest['temp_c'])} °F")
+        st.metric(f":red[High, {hottest['time']:%a %I:%M %p}]", f"{to_f(hottest['temp_c'])} °F")
 
 with col2:
     with st.container(border=True, height=120):
-        st.metric(f":blue[Low at {coldest['time']:%I %p}]", f"{to_f(coldest['temp_c'])} °F")    
+        st.metric(f":blue[Low, {coldest['time']:%a %I:%M %p}]", f"{to_f(coldest['temp_c'])} °F")    
 
 with col3:
     with st.container(border=True, height = 120):
