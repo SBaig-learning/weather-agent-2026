@@ -7,14 +7,16 @@ def send_discord(message):
     if not url:
         print("No webhook set. Would have sent:", message)
         return
-    requests.post(url, json={"content": message})
+    result = requests.post(url, json={"content": message}, timeout=30)
+    print("Discord status:", result.status_code)   # 204 means it was delivered
 
 URL = "https://api.open-meteo.com/v1/forecast?latitude=37.7456&longitude=-119.5936&current=temperature_2m&timezone=America/Los_Angeles"
 STATE_FILE = "agent_state.json"
 
 # 1. FETCH: send the request, open the envelope, pull out the reading
-response = requests.get(URL)
+response = requests.get(URL, timeout=30)
 print("API status:", response.status_code)
+response.raise_for_status()   # stop here if the API had a problem
 data = response.json()
 reading = {"time": data["current"]["time"], "temp_c": data["current"]["temperature_2m"]}
 print("Reading:", reading)
