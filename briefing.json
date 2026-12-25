@@ -1,12 +1,12 @@
 {
-  "made_at": "2026-12-24T11:20",
-  "date": "2026-12-25",
+  "made_at": "2026-12-25T11:08",
+  "date": "2026-12-26",
   "forecast": {
-    "time": "2026-12-25",
-    "temperature_2m_max": 1.5,
-    "temperature_2m_min": -5.1,
-    "precipitation_probability_max": 94,
-    "wind_speed_10m_max": 39.5
+    "time": "2026-12-26",
+    "temperature_2m_max": 3.2,
+    "temperature_2m_min": -7.2,
+    "precipitation_probability_max": 100,
+    "wind_speed_10m_max": 45.2
   },
-  "briefing": "**Morning briefing:** Cold, windy, and a high chance of precipitation make a short, low-elevation outing the safer choice. If local conditions allow, consider the **Taylor Creek Rainbow Trail**, **Lam Watah Nature Trail**, or **Spooner Lake Loop**; snow or ice may make any of them unsuitable. Start around **8 a.m.** in daylight, and turn back if weather worsens or footing is poor. Wear warm layers, a waterproof shell and pants, insulated hat and gloves, and sturdy boots with traction. **Check trail conditions locally before heading out.**"
+  "briefing": "**Morning briefing:** It\u2019ll be very cold (\u22127 to 3\u00b0C), with precipitation likely and winds up to 45 km/h. Consider only a short outing if local conditions are safe: **Spooner Lake Loop**, a short section of the **Tahoe East Shore Trail**, or **Eagle Rock** (brief, but exposed). Snow, ice, or wind may make any unsuitable. Check trail conditions locally before leaving, and postpone if conditions are poor.\n\nIf you go, start around **8\u20139 a.m.** in daylight and turn back early. Wear insulating layers, a waterproof shell and pants, warm hat and gloves, sturdy boots, and traction aids; carry extra warm layers."
 }
